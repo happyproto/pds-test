@@ -40,6 +40,8 @@ case "$(field kind)" in
       fetch="refs/tags/$ref"
     elif [[ "$ref" == refs/tags/* ]]; then
       fetch="$ref"
+    elif [[ "$ref" =~ ^[0-9a-f]{40}$ ]]; then
+      fetch="$ref"
     else
       fetch="refs/heads/$ref"
     fi
