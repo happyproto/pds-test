@@ -8,6 +8,7 @@ nightly for testing.
 | `plc` | did-method-plc | `main` | no |
 | `tranquil` | tranquil-pds, with `native-tls-roots` | highest `vX.Y.Z` tag | no |
 | `cocoon` | haileyok/cocoon | `main` | no |
+| `cirrus` | ascorbic/cirrus's npm release, served by `wrangler dev` | tag `@getcirrus/pds@0.20.2` | no |
 | `zds` | zat.dev/zds | `main` | yes |
 | `pdsjs` | chadtmiller.com/pds.js | `main` | yes |
 | `atproto-pds` | ngerakines.me/atproto-crates | `main` | yes |
@@ -38,6 +39,25 @@ FINGERPRINT_REPO=file:///path/to/clone FINGERPRINT_REV=<commit> scripts/fingerpr
 
 Fetching from a local clone requires `uploadpack.allowFilter` and
 `uploadpack.allowAnySHA1InWant` to be set in that clone.
+
+## Cirrus
+
+Cirrus is a Cloudflare Worker, and upstream publishes no image.
+[`dockerfiles/cirrus.Dockerfile`](dockerfiles/cirrus.Dockerfile) installs the
+`@getcirrus/pds` release that the pinned tag names and serves it with
+`wrangler dev`. Its header lists the environment variables the image reads.
+
+`PLC_URL` is a stopgap: Cirrus 0.20.x always resolves `did:plc` through
+`https://plc.directory`, so when `PLC_URL` is set, the entrypoint rewrites that
+URL in the installed package. It goes away once Cirrus has its own setting.
+
+To move to a new release, change the target's `ref` to its tag.
+
+## Pull requests
+
+[`pr.yml`](.github/workflows/pr.yml) builds, for amd64 and without pushing,
+each target whose entry in `targets.json` or local Dockerfile the pull request
+changes. Only the nightly workflow on `main` publishes images.
 
 ## Consumers
 
