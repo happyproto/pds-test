@@ -117,9 +117,9 @@
     },
     "rsky": {
       "kind": "build",
-      "_why": "Upstream publishes no public image, and its spaces work for the 0016 beta is on the open pull request #360, not main. Pinned to #360's head commit, so a new push there needs a pull request here. Built with rsky's own rsky-pds/Dockerfile.",
+      "_why": "Upstream publishes no public image, and its spaces work for the 0016 beta is unreleased work on upstream PR #360 (branch pr-branch-319), not on main. Built with rsky's own rsky-pds/Dockerfile. Once #360 merges, the target moves to main.",
       "repo": "https://github.com/blacksky-algorithms/rsky.git",
-      "ref": "6aeed45c13259faf92ddeb52efb36d7f7be4c8b7",
+      "ref": "pr-branch-319",
       "dockerfile": "rsky-pds/Dockerfile",
       "inputs": [
         "Cargo.toml",
