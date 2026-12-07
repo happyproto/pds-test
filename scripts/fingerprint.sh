@@ -38,6 +38,8 @@ case "$(field kind)" in
         exit 1
       fi
       fetch="refs/tags/$ref"
+    elif [[ "$ref" == refs/tags/* ]]; then
+      fetch="$ref"
     else
       fetch="refs/heads/$ref"
     fi
