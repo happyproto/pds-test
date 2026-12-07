@@ -114,6 +114,20 @@
       "cargo_closure": "atproto-pds",
       "recipe": 1,
       "gated": true
+    },
+    "rsky": {
+      "kind": "build",
+      "_why": "Upstream publishes no public image, and its spaces work for the 0016 beta is on the open pull request #360 (branch pr-branch-319), not main. Built with rsky's own rsky-pds/Dockerfile.",
+      "repo": "https://github.com/blacksky-algorithms/rsky.git",
+      "ref": "pr-branch-319",
+      "dockerfile": "rsky-pds/Dockerfile",
+      "inputs": [
+        "Cargo.toml",
+        "rust-toolchain"
+      ],
+      "cargo_closure": "rsky-pds",
+      "recipe": 1,
+      "gated": false
     }
   }
 }

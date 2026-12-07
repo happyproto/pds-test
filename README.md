@@ -11,6 +11,7 @@ nightly for testing.
 | `zds` | zat.dev/zds | `main` | yes |
 | `pdsjs` | chadtmiller.com/pds.js | `main` | yes |
 | `atproto-pds` | ngerakines.me/atproto-crates | `main` | yes |
+| `rsky` | blacksky-algorithms/rsky's `rsky-pds` | branch `pr-branch-319` | no |
 
 Images are published to `ghcr.io/happyproto/pds-test/<target>` for amd64 and
 arm64.
@@ -49,6 +50,14 @@ Cirrus is a Cloudflare Worker, and upstream publishes no image.
 URL in the installed package. It goes away once Cirrus has its own setting.
 
 To move to a new release, change the target's `ref` to its tag.
+
+## rsky
+
+rsky publishes no public image, and its spaces work for the 0016 beta is on
+the open pull request blacksky-algorithms/rsky#360 (branch `pr-branch-319`),
+not on `main`. The target builds that branch with rsky's own
+`rsky-pds/Dockerfile`. Once the pull request merges, change the target's `ref`
+to `main`.
 
 ## Pull requests
 
