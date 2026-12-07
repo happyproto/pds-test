@@ -7,16 +7,13 @@ nightly for testing.
 |---|---|---|---|
 | `plc` | did-method-plc | `main` | no |
 | `tranquil` | tranquil-pds, with `native-tls-roots` | highest `vX.Y.Z` tag | no |
-| `cocoon` | haileyok/cocoon | `main` | no |
 | `cirrus` | ascorbic/cirrus's npm release, served by `wrangler dev` | tag `@getcirrus/pds@0.20.2` | no |
 | `zds` | zat.dev/zds | `main` | yes |
 | `pdsjs` | chadtmiller.com/pds.js | `main` | yes |
 | `atproto-pds` | ngerakines.me/atproto-crates | `main` | yes |
-| `vlpds` | jazware/vlpds | `main` | yes |
-| `pds-spaces-alpha` | Bluesky's `pds-spaces-alpha` image | its tag | yes |
 
 Images are published to `ghcr.io/happyproto/pds-test/<target>` for amd64 and
-arm64. `pds-spaces-alpha` is amd64 only, because Bluesky publishes only amd64.
+arm64.
 Each image has three tags:
 
 - `fp-<fingerprint>`: identifies one set of inputs and never moves
