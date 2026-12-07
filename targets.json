@@ -4,8 +4,8 @@
     "",
     "kind              build: compile from source. mirror: copy an image upstream publishes.",
     "repo              upstream git repository (build only).",
-    "ref               branch name, \"semver-tag\" for the highest vX.Y.Z tag, or a pinned tag as",
-    "                  \"refs/tags/<name>\" (build only).",
+    "ref               branch name, \"semver-tag\" for the highest vX.Y.Z tag, a pinned tag as",
+    "                  \"refs/tags/<name>\", or a pinned commit as its full 40-character SHA (build only).",
     "dockerfile        path in the upstream repository; the repository is the build context.",
     "local_dockerfile  path in this repository; the build context is empty and the Dockerfile clones",
     "                  the source using the UPSTREAM_REF and UPSTREAM_SHA build args.",
@@ -114,6 +114,20 @@
       "cargo_closure": "atproto-pds",
       "recipe": 1,
       "gated": true
+    },
+    "rsky": {
+      "kind": "build",
+      "_why": "Upstream publishes no public image, and its spaces work for the 0016 beta is unreleased work on upstream PR #360 (branch pr-branch-319), not on main. Built with rsky's own rsky-pds/Dockerfile. Once #360 merges, the target moves to main.",
+      "repo": "https://github.com/blacksky-algorithms/rsky.git",
+      "ref": "pr-branch-319",
+      "dockerfile": "rsky-pds/Dockerfile",
+      "inputs": [
+        "Cargo.toml",
+        "rust-toolchain"
+      ],
+      "cargo_closure": "rsky-pds",
+      "recipe": 1,
+      "gated": false
     }
   }
 }
