@@ -9,9 +9,6 @@ on:
       rebuild:
         type: boolean
         default: false
-    secrets:
-      CONSUMER_DISPATCH_TOKEN:
-        required: false
 
 permissions:
   contents: read
@@ -25,7 +22,6 @@ jobs:
     outputs:
       kind: ${{ steps.target.outputs.kind }}
       image: ${{ steps.target.outputs.image }}
-      gated: ${{ steps.target.outputs.gated }}
       repo: ${{ steps.target.outputs.repo }}
       dockerfile: ${{ steps.target.outputs.dockerfile }}
       local_dockerfile: ${{ steps.target.outputs.local_dockerfile }}
@@ -64,7 +60,6 @@ jobs:
             | .targets[$t]
             | "kind=\(.kind)",
               "image=\($registry)/\($t)",
-              "gated=\(.gated // false)",
               "repo=\(.repo // "")",
               "dockerfile=\(.dockerfile // "")",
               "local_dockerfile=\(.local_dockerfile // "")",
@@ -281,58 +276,3 @@ jobs:
             --tag "$IMAGE:fp-$FINGERPRINT" \
             --tag "$IMAGE:latest" \
             "${SOURCE%%:*}@$DIGEST"
-
-  notify:
-    needs: [resolve, merge, mirror]
-    if: >-
-      always()
-      && needs.resolve.outputs.gated == 'true'
-      && (needs.merge.result == 'success' || needs.mirror.result == 'success')
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      packages: read
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: docker/setup-buildx-action@v4
-
-      - uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Notify consumers
-        env:
-          GH_TOKEN: ${{ secrets.CONSUMER_DISPATCH_TOKEN }}
-          TARGET: ${{ inputs.target }}
-          IMAGE: ${{ needs.resolve.outputs.image }}
-          FINGERPRINT: ${{ needs.resolve.outputs.fingerprint }}
-          UPSTREAM: ${{ needs.resolve.outputs.upstream }}
-          UPSTREAM_REF: ${{ needs.resolve.outputs.ref }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          if [ -z "$GH_TOKEN" ]; then
-            echo "CONSUMER_DISPATCH_TOKEN is not set, so consumers cannot be notified of $IMAGE:fp-$FINGERPRINT." >&2
-            exit 1
-          fi
-          raw="$(docker buildx imagetools inspect --raw "$IMAGE:fp-$FINGERPRINT")"
-          digest="$(printf '%s' "$raw" | sha256sum)"
-          pinned="$IMAGE@sha256:${digest%% *}"
-
-          jq -r '.consumers[]' targets.json | while IFS= read -r consumer; do
-            jq -n \
-              --arg target "$TARGET" \
-              --arg image "$pinned" \
-              --arg fingerprint "$FINGERPRINT" \
-              --arg upstream "$UPSTREAM" \
-              --arg ref "$UPSTREAM_REF" \
-              --arg run "$RUN_URL" \
-              '{event_type: "pds-test-image",
-                client_payload: {target: $target, image: $image, fingerprint: $fingerprint,
-                                 upstream: $upstream, ref: $ref, run: $run}}' \
-              | gh api "repos/$consumer/dispatches" --input -
-            echo "notified $consumer of $pinned"
-          done

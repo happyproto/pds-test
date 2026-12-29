@@ -13,13 +13,9 @@
     "cargo_closure     crate name. Adds that crate and its workspace path dependencies to inputs, and",
     "                  hashes the Cargo.lock entries they reach.",
     "recipe            increment to force a rebuild.",
-    "source_image      image to copy (mirror only).",
-    "gated             true: send consumers a repository_dispatch for each new image. false: send nothing."
+    "source_image      image to copy (mirror only)."
   ],
   "registry": "ghcr.io/happyproto/pds-test",
-  "consumers": [
-    "gamesgamesgamesgamesgames/happyview"
-  ],
   "targets": {
     "plc": {
       "kind": "build",
@@ -35,8 +31,7 @@
         "packages/lib",
         "packages/server"
       ],
-      "recipe": 1,
-      "gated": false
+      "recipe": 1
     },
     "tranquil": {
       "kind": "build",
@@ -53,8 +48,7 @@
         "frontend"
       ],
       "cargo_closure": "tranquil-server",
-      "recipe": 1,
-      "gated": false
+      "recipe": 1
     },
     "cirrus": {
       "kind": "build",
@@ -65,8 +59,7 @@
       "inputs": [
         "packages/pds/package.json"
       ],
-      "recipe": 1,
-      "gated": false
+      "recipe": 1
     },
     "zds": {
       "kind": "build",
@@ -81,8 +74,7 @@
         "tools",
         "bench"
       ],
-      "recipe": 1,
-      "gated": true
+      "recipe": 1
     },
     "pdsjs": {
       "kind": "build",
@@ -98,8 +90,7 @@
         "packages",
         "examples"
       ],
-      "recipe": 1,
-      "gated": true
+      "recipe": 1
     },
     "atproto-pds": {
       "kind": "build",
@@ -112,8 +103,7 @@
         "rust-toolchain.toml"
       ],
       "cargo_closure": "atproto-pds",
-      "recipe": 1,
-      "gated": true
+      "recipe": 1
     },
     "rsky": {
       "kind": "build",
@@ -126,8 +116,7 @@
         "rust-toolchain"
       ],
       "cargo_closure": "rsky-pds",
-      "recipe": 1,
-      "gated": false
+      "recipe": 1
     }
   }
 }
