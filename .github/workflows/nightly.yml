@@ -11,7 +11,7 @@ on:
         type: string
         default: ""
       rebuild:
-        description: "Rebuild and re-notify even when an image with the same fingerprint exists"
+        description: "Rebuild even when an image with the same fingerprint exists"
         type: boolean
         default: false
 
@@ -62,4 +62,3 @@ jobs:
     with:
       target: ${{ matrix.target }}
       rebuild: ${{ inputs.rebuild || false }}
-    secrets: inherit
